@@ -1,21 +1,11 @@
-
-
-# 使用方式 
+# 使用方式
 # 在main.py
-
-# from services.class_demo.class_demo import init as class_demo_init
-
+# from services.class_demo.class_demo_demo import init as class_demo_init
 # class_demo_init()
 
-
-#  用户vpi用户
-
+# 用户 / 管理员 / VIP 用户
 def init():
-    from .class_user import User
-    from .class_admin import Admin
-    from .class_vip_user import VipUser
-
-
+    from services.class_demo.user import User, Admin, VipUser
 
     user = User("Tom", 25, "tom@test.com")
 

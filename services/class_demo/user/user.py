@@ -18,4 +18,3 @@ class User:
             "age": self.age,
             "email": self.email
         }
-

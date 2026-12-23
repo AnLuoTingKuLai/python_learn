@@ -1,4 +1,4 @@
-from .class_user import User
+from .user import User
 
 class VipUser(User):
 
@@ -12,5 +12,3 @@ class VipUser(User):
 
     def use_vip_service(self):
         print(f"{self.name} 正在使用 VIP 服务，等级：{self.level}")
-
-

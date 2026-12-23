@@ -1,4 +1,4 @@
-from .class_user import User
+from .user import User
 
 class Admin(User):
 
@@ -12,4 +12,3 @@ class Admin(User):
 
     def delete_user(self,user):
         print(f"{self.name} 删除用户：{user.name}")
-
