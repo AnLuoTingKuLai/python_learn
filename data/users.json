@@ -1,0 +1,26 @@
+[
+    {
+        "id": 1,
+        "name": "Tom",
+        "enabled": true,
+        "salary": 15000
+    },
+    {
+        "id": 2,
+        "name": "Jack",
+        "enabled": false,
+        "salary": 12000
+    },
+    {
+        "id": 3,
+        "name": "Lucy",
+        "enabled": true,
+        "salary": 18000
+    },
+    {
+        "id": 4,
+        "name": "Mike",
+        "enabled": true,
+        "salary": 20000
+    }
+]
