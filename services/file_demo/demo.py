@@ -7,7 +7,7 @@
 def init():
     """演示用户文件的写入、读取和逐行输出。"""
     import logging
-    from services.file_demo.file import FILE_WR, get_file_path
+    from services.file_demo.file import FileManager
 
     logging.basicConfig(
         level=logging.INFO,
@@ -20,9 +20,9 @@ def init():
     # 4. 使用 readlines() 获取所有行。
     # 5. 使用循环打印每个用户名称，去掉换行符。
     # 6. 所有文件操作都必须使用 with。
-    file_path = get_file_path("users.text")
+    file_path = FileManager.get_file_path("users.text")
 
-    my_file = FILE_WR(file_path)
+    my_file = FileManager(file_path)
     content_list = ["Tom", "Jack", "Lucy"]
 
     for user in content_list:

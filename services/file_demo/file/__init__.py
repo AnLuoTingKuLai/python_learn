@@ -1,1 +1,1 @@
-from .file_wr import FILE_WR, get_file_path
+from .file_wr import FileManager

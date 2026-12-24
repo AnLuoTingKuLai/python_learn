@@ -41,7 +41,7 @@ alwaysApply: false
 ## 命名
 
 - 模块、函数、变量、方法、参数使用 `snake_case`：`user_name`、`get_file_path`。
-- 类名使用 `PascalCase`：`UserAccount`、`FILE_WR` 这类全大写类名仅保留已有代码，新类不用这种写法。
+- 类名使用 `PascalCase`：`UserAccount`、`FileManager`。
 - 常量使用 `SCREAMING_SNAKE_CASE`：`TEST_CASE_LIST`。
 - 私有属性、内部方法以单下划线开头：`_get_file_path`；需要避免子类覆盖时再用双下划线。
 - 文件名、目录名使用 `snake_case`：`user_account.py`、`file_demo/`。
@@ -83,7 +83,7 @@ ALLOW_READ_MODE_LIST = ("read", "readline", "readlines")
 import logging
 from pathlib import Path
 
-from services.file_demo.file import FILE_WR, get_file_path
+from services.file_demo.file import FileManager
 ```
 
 ## 函数与类
