@@ -1,3 +1,3 @@
-from services.class_demo.class_demo2_demo import init as class_demo2_init
+from services.file_demo.demo import init as file_demo_init
 
-class_demo2_init()
+file_demo_init()

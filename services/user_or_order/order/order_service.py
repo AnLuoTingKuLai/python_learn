@@ -1,19 +1,14 @@
+from ..data.order import ORDER_LIST
 
-from ..data.order import orders
-
-
-# 实现：
-# 1. get_orders_by_user(user_id)：查询指定用户的订单。
 
 def get_order_by_user(user_id):
+    """查询指定用户的订单。"""
     return [
-        order for order in orders
+        order for order in ORDER_LIST
         if order["user_id"] == user_id
     ]
 
-# 2. get_total_amount(user_id)：统计指定用户的订单总金额。
 
 def get_total_amount(user_id):
+    """统计指定用户的订单总金额。"""
     return sum(order["amount"] for order in get_order_by_user(user_id))
-
-

@@ -1,10 +1,11 @@
 # 使用方式
 # 在main.py
-# from services.class_demo.class_demo2_demo import init as class_demo2_init
-# class_demo2_init()
+# from services.class_demo.demo_account import init as class_demo_account_init
+# class_demo_account_init()
 
 # 用户账户
 def init():
+    """演示账户存款、取款、余额查询和停用账户。"""
     from services.class_demo.user_account import UserAccount
 
     # 原始测试数据
