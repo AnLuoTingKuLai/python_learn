@@ -1,5 +1,26 @@
+[project]
+name = "python-learn"
+version = "0.1.0"
+description = "Python 学习项目"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "requests==2.34.2",
+    "python-dotenv==1.2.5",
+]
+
+[dependency-groups]
+dev = [
+    "ruff",
+]
+
 [tool.ruff]
 line-length = 100
+target-version = "py314"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
