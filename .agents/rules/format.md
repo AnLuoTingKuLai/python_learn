@@ -83,7 +83,7 @@ ALLOW_READ_MODE_LIST = ("read", "readline", "readlines")
 import logging
 from pathlib import Path
 
-from services.file_demo.file import FileManager
+from services.file_demo.file.file_wr import FileManager
 ```
 
 ## 函数与类

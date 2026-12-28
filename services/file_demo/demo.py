@@ -17,7 +17,8 @@ def init():
     """演示用 JSON 格式写入和追加用户数据，再读取输出。"""
     import json
     import logging
-    from services.file_demo.file import FileManager
+
+    from services.file_demo.file.file_wr import FileManager
 
     logging.basicConfig(
         level=logging.INFO,

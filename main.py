@@ -1,3 +1,3 @@
-from services.file_demo.demo import init as file_demo_init
+from services.requests_demo.demo_error import init as requests_demo_error_init
 
-file_demo_init()
+requests_demo_error_init()
