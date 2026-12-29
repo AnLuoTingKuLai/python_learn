@@ -1,6 +1,6 @@
 # 使用方式
 # 在main.py
-# from services.file_demo.demo import init as file_demo_init
+# from demo.file_demo.demo import init as file_demo_init
 # file_demo_init()
 
 # JSON 用户列表：添加写入前 3 条，append 追加第 4 条
@@ -16,14 +16,8 @@ USER_LIST = [
 def init():
     """演示用 JSON 格式写入和追加用户数据，再读取输出。"""
     import json
-    import logging
 
-    from services.file_demo.file.file_wr import FileManager
-
-    logging.basicConfig(
-        level=logging.INFO,
-        format="%(asctime)s %(levelname)s %(message)s",
-    )
+    from demo.file_demo.file.file_wr import FileManager
 
     file_path = FileManager.get_file_path("users.json")
     my_file = FileManager(file_path)

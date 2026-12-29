@@ -1,6 +1,6 @@
 # 使用方式
 # 在main.py
-# from services.wraps_demo.demo import init as wraps_demo_init
+# from demo.wraps_demo.demo import init as wraps_demo_init
 # wraps_demo_init()
 
 # 装饰器耗时统计
@@ -8,7 +8,7 @@ def init():
     """演示用 timer 装饰器统计获取用户列表的耗时。"""
     import time
 
-    from services.wraps_demo.timer import timer
+    from utils.timer import timer
 
     @timer
     def get_user(user_id, enabled=True):

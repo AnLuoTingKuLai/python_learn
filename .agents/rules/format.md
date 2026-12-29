@@ -74,7 +74,7 @@ ALLOW_READ_MODE_LIST = ("read", "readline", "readlines")
 - 导入放在文件顶部；演示入口 `init()` 内为避免提前加载，允许函数内导入。
 - 分组顺序：标准库 → 第三方库 → 本项目模块。组与组之间空 1 行。
 - 同组内按模块名字母序排列。
-- 使用绝对导入：`from services.class_demo.user import User`。
+- 使用绝对导入：`from demo.class_demo.user import User`。
 - 包内相对导入仅用于同一包内部：`from .user import User`。
 - 禁止 `from module import *`。
 - 立即删除未使用的导入。
@@ -83,7 +83,7 @@ ALLOW_READ_MODE_LIST = ("read", "readline", "readlines")
 import logging
 from pathlib import Path
 
-from services.file_demo.file.file_wr import FileManager
+from demo.file_demo.file.file_wr import FileManager
 ```
 
 ## 函数与类

@@ -1,20 +1,15 @@
 # 使用方式
 # 在main.py
-# from services.requests_demo.demo import init as requests_demo_init
+# from demo.requests_demo.demo import init as requests_demo_init
 # requests_demo_init()
 
 # HTTP 请求
 def init():
     """演示使用 GET 查询用户，以及使用 POST 创建用户。"""
-    import logging
-
     from api.modules.user_api import create_user, get_user_list
+    from utils.logging import logging  # noqa: F401
 
     # 请求 URL 和状态码由 APIClient 统一记录到日志
-    logging.basicConfig(
-        level=logging.INFO,
-        format="%(asctime)s %(levelname)s %(message)s",
-    )
 
     # 1. 使用 requests.get()。
     # 2. 使用 params 传递 id=1。

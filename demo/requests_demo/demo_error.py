@@ -1,6 +1,6 @@
 # 使用方式
 # 在main.py
-# from services.requests_demo.demo_error import init as requests_demo_error_init
+# from demo.requests_demo.demo_error import init as requests_demo_error_init
 # requests_demo_error_init()
 
 # 任务 1：构建请求头
@@ -34,16 +34,11 @@
 # HTTP 请求异常处理
 def init():
     """演示携带 Bearer Token 请求用户数据，并分别处理请求异常。"""
-    import logging
-
     from api import APIConnectionError, APIError, APIHTTPError, APITimeoutError
     from api.modules.user_api import get_user_list
+    from utils.logging import logging  # noqa: F401
 
     # 请求 URL 和状态码由 APIClient 统一记录到日志
-    logging.basicConfig(
-        level=logging.INFO,
-        format="%(asctime)s %(levelname)s %(message)s",
-    )
 
     try:
         response_data = get_user_list(timeout=(3, 10))

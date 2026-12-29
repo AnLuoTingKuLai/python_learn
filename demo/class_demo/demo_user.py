@@ -1,13 +1,13 @@
 # 使用方式
 # 在main.py
-# from services.class_demo.demo_user import init as class_demo_user_init
+# from demo.class_demo.demo_user import init as class_demo_user_init
 # class_demo_user_init()
 
 # 用户 / 管理员 / VIP 用户
 def init():
     """演示普通用户、管理员和 VIP 用户的创建与行为。"""
     # 演示入口内再导入，避免未调用 init 时提前加载用户类
-    from services.class_demo.user import Admin, User, VipUser
+    from demo.class_demo.user import Admin, User, VipUser
 
     # 普通用户：只有基础登录和资料能力
     user = User("Tom", 25, "tom@test.com")

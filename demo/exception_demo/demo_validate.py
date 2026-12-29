@@ -1,6 +1,6 @@
 # 使用方式
 # 在main.py
-# from services.exception_demo.demo_validate import init as exception_demo_validate_init
+# from demo.exception_demo.demo_validate import init as exception_demo_validate_init
 # exception_demo_validate_init()
 
 # 用户创建校验与测试数据

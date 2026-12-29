@@ -1,6 +1,7 @@
 import json
-import logging
 from pathlib import Path
+
+from utils.logging import logging
 
 ALLOW_READ_MODE_LIST = ("read", "readline", "readlines")
 ALLOW_WRITE_MODE_LIST = ("w", "a")
@@ -14,18 +15,12 @@ class FileManager:
 
     @staticmethod
     def get_file_path(file_name):
-        """根据文件名返回项目 data 目录下的完整路径。"""
+        """根据文件名返回 file_demo 目录下的完整路径。"""
         if not file_name:
             raise ValueError("请输入文件名")
 
-        current_path = Path(__file__).resolve().parent
-        for parent_path in [current_path, *current_path.parents]:
-            # 根目录同时包含入口文件和业务目录
-            if (parent_path / "main.py").exists() and (parent_path / "services").is_dir():
-                data_dir = parent_path / "data"
-                data_dir.mkdir(exist_ok=True)
-                return data_dir / file_name
-        raise FileNotFoundError("未找到项目根目录")
+        # 当前文件位于 file_demo/file，上一级是 file_demo 目录
+        return Path(__file__).resolve().parents[1] / file_name
 
     def _get_file_path(self, file_path=None):
         """未传路径时使用初始化保存的默认路径。"""

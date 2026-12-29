@@ -1,13 +1,13 @@
 # 使用方式
 # 在main.py
-# from services.user_or_order.demo import init as user_or_order_init
+# from demo.user_or_order.demo import init as user_or_order_init
 # user_or_order_init()
 
 # 用户查询和订单查询的
 def init():
     """演示按姓名查用户、查成年用户、查订单和统计金额。"""
-    import services.user_or_order.order.order_service as order
-    from services.user_or_order.user.user_service import get_adult_users, get_user_by_id_or_name
+    import demo.user_or_order.order.order_service as order
+    from demo.user_or_order.user.user_service import get_adult_users, get_user_by_id_or_name
 
     # user_name = input("请输入用户名称")
     user_name = "Tom"

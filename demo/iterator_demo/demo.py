@@ -1,6 +1,6 @@
 # 使用方式
 # 在main.py
-# from services.iterator_demo.demo import init as iterator_demo_init
+# from demo.iterator_demo.demo import init as iterator_demo_init
 # iterator_demo_init()
 
 # 订单迭代演示数据
@@ -15,7 +15,7 @@ ORDER_LIST = [
 # 订单迭代器
 def init():
     """用 OrderIterator 遍历订单列表并打印每条订单。"""
-    from services.iterator_demo.order_iterator import OrderIterator
+    from demo.iterator_demo.order_iterator import OrderIterator
 
     # 要求：
     # 1. 创建 OrderIterator 类。

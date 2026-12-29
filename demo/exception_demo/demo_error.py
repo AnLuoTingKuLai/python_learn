@@ -1,17 +1,12 @@
 # 使用方式
 # 在main.py
-# from services.exception_demo.demo_error import init as exception_demo_error_init
+# from demo.exception_demo.demo_error import init as exception_demo_error_init
 # exception_demo_error_init()
 
 # 自定义异常与日志
 def init():
     """演示自定义异常、抛出校验错误和日志记录。"""
-    import logging
-
-    logging.basicConfig(
-        level=logging.INFO,
-        format="%(asctime)s %(levelname)s %(message)s",
-    )
+    from utils.logging import logging
 
     class UserCreateError(Exception):
         """用户创建失败时抛出的业务异常。"""
