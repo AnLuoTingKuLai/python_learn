@@ -74,18 +74,39 @@ uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 - `fastapi dev` 后面如果跟路径，要写文件路径，例如 `fastapi dev app/main.py`；导入字符串必须加 `-e`，写成 `fastapi dev -e app.main:app`。
 - 当前 `app/main.py` 使用 `from app.routers.users ...`，必须从项目根目录启动，才能正确导入 `app` 包。
 
+## AI 环境变量
+
+复制 `.env.example` 为 `.env`，填入本机密钥。`.env` 已被 gitignore，不要提交。
+
+| 变量 | 说明 |
+| --- | --- |
+| `DEFAULT_MODEL` | 未指定模型名时的默认映射名，例如 `ollama` |
+| `OLLAMA_BASE_URL` / `OLLAMA_MODEL` | 本地 Ollama，翻译固定走这里 |
+| `DEEPSEEK_API_KEY` / `DEEPSEEK_MODEL` | DeepSeek 云端，订单和文学分析失败时回退 |
+| `GEMINI_API_KEY` / `GEMINI_MODEL` | Google Gemini，订单和文学分析主模型 |
+| `PORT` | HTTP 端口，默认 `8000` |
+| `PUBLIC_BASE_URL` | 相对路径拉文本基址；默认 `http://127.0.0.1:$PORT` |
+
+翻译需要本机 Ollama 已启动并拉取 `deepseek-r1:8b`。查订单和文学分析需要 Gemini、DeepSeek 密钥。
+
 ## 当前接口
 
 应用标题是 `后台系统接口`。当前已注册：
 
 | 方法 | 路径 | 说明 |
 | --- | --- | --- |
-| `GET` | `/users/` | 用户列表，当前先返回空数组 |
+| `GET` | `/` | 测试接口是否正常 |
+| `GET` | `/users/` | 用户列表 |
+| `POST` | `/ai/translate` | 初译 + 长文润色，固定本地 Ollama |
+| `POST` | `/ai/query_order` | 按订单号查询状态，缺单号时追问 |
+| `POST` | `/ai/literary_analysis` | 拉取 URL/路径文本并做文学/文档分析 |
+| `GET` | `/great-gatsby-excerpt.txt` | 文学分析示例文本 |
 
 示例：
 
 ```text
 GET http://127.0.0.1:8000/users/
+POST http://127.0.0.1:8000/ai/translate
 ```
 
 ## 目录说明
@@ -100,6 +121,7 @@ GET http://127.0.0.1:8000/users/
 | `api/` | HTTP 客户端，给学习案例请求外部接口 |
 | `demo/` | Python 学习案例 |
 | `utils/` | 日志、计时等通用工具 |
+| `public/` | 文学分析示例文本等静态资源 |
 
 更细的分层约定见 `.agents/rules/structure.md`。
 

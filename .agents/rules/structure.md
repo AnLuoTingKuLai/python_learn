@@ -69,7 +69,7 @@ core/ 为以上各层提供配置和公共组件
 - 业务处理写在 `services/`，路由函数只负责收参、调服务、回响应。
 - 数据库表结构后续写在 `models/`；未接库前，临时数据可先放在 `services/`。
 - 配置、`Depends()` 公共依赖、统一异常写在 `core/`。
-- 日志、计时这类通用工具继续放在 `utils/`；`demo/` 仍通过 `utils` 使用它们。
+- 日志、计时这类通用工具继续放在 `utils/`；业务代码和 `demo/` 都通过 `from utils.logging import logging` 使用日志。
 - 学习案例继续放在 `demo/`，不要写回 `services/`。
 - 现有 `api/` 是 HTTP 客户端，不要把 FastAPI 路由写进这个目录。
 

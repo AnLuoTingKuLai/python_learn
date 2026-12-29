@@ -98,10 +98,10 @@ ALLOW_READ_MODE_LIST = ("read", "readline", "readlines")
 - 立即删除未使用的导入。
 
 ```python
-import logging
 from pathlib import Path
 
 from demo.file_demo.file.file_wr import FileManager
+from utils.logging import logging
 ```
 
 ## 函数与类
@@ -124,6 +124,8 @@ from demo.file_demo.file.file_wr import FileManager
 - 文件操作使用 `with open(...)`，并显式传入 `encoding="utf-8"`。
 - 路径用 `pathlib.Path`，不拼接字符串路径。
 - 只捕获预期异常，如 `FileNotFoundError`、`ValueError`；不要裸 `except:`。
+- 业务代码统一 `from utils.logging import logging`，不要写 `import logging`。
+- 只有 `utils/logging.py` 负责 `import logging` 和 `logging.basicConfig()`；其他文件不要再初始化日志。
 - 业务失败记 `logging.error()` 或 `logging.exception()`；正常流程记 `logging.info()`。
 - `logging.exception()` 只写在 `except` 中。
 
