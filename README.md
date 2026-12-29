@@ -46,10 +46,12 @@ cat requirements.txt
 
 ## 运行 FastAPI
 
-在项目根目录、且已激活 `.venv` 时执行：
+先回到项目根目录，并确认已激活 `.venv`。不要在 `app/` 目录里启动。
+
+推荐命令：
 
 ```bash
-fastapi dev app/main.py
+fastapi dev -e app.main:app
 ```
 
 开发模式会监听代码变更并自动重启。启动成功后：
@@ -66,21 +68,25 @@ uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 
 停止服务：在运行服务的终端按 `Ctrl + C`。
 
+注意：
+
+- 根目录现在有空的 `main.py`，直接执行 `fastapi dev` 会先找到它，然后报找不到 FastAPI 应用。
+- `fastapi dev` 后面如果跟路径，要写文件路径，例如 `fastapi dev app/main.py`；导入字符串必须加 `-e`，写成 `fastapi dev -e app.main:app`。
+- 当前 `app/main.py` 使用 `from app.routers.users ...`，必须从项目根目录启动，才能正确导入 `app` 包。
+
 ## 当前接口
 
-应用标题是 `SaaS Backend API`。当前已注册：
+应用标题是 `后台系统接口`。当前已注册：
 
 | 方法 | 路径 | 说明 |
 | --- | --- | --- |
-| `GET` | `/` | 健康检查。需要查询参数 `name`，且必须是整数 |
+| `GET` | `/users/` | 用户列表，当前先返回空数组 |
 
 示例：
 
 ```text
-GET http://127.0.0.1:8000/?name=1
+GET http://127.0.0.1:8000/users/
 ```
-
-如果直接打开 `http://127.0.0.1:8000/` 而不传 `name`，会返回 `422`，因为当前 `root()` 把 `name` 声明成了必填整数参数。
 
 ## 目录说明
 

@@ -19,7 +19,8 @@ alwaysApply: true
 python/
 ├── main.py                 # 学习阶段入口，可按需调用 demo
 ├── app/                    # FastAPI 应用核心
-│   └── main.py             # 创建应用、注册路由
+│   ├── main.py             # 创建应用、挂载路由
+│   └── routers/            # 按模块拆分的接口路由
 ├── schemas/                # Pydantic 请求 / 响应模型
 ├── services/               # 业务逻辑层
 ├── models/                 # 数据库模型，后续接入数据库时使用
@@ -35,7 +36,8 @@ python/
 
 | 目录 | 职责 | 不放什么 |
 | --- | --- | --- |
-| `app/` | 创建 FastAPI 应用、注册路由、挂载中间件、返回响应 | 复杂业务、数据库表结构、大段字段校验 |
+| `app/` | 创建 FastAPI 应用、挂载路由、挂载中间件 | 复杂业务、数据库表结构、大段字段校验 |
+| `app/routers/` | 按模块登记接口路由，接收请求并返回响应 | 业务规则、数据库表结构、再次创建 `FastAPI()` |
 | `schemas/` | 请求和响应数据结构，以及 Pydantic 字段校验 | 业务规则、路由、数据库表结构 |
 | `services/` | 业务逻辑，如创建用户、筛选、分页、查重 | 路由定义、Pydantic 模型、表结构 |
 | `models/` | 数据库模型，描述数据如何存储 | 接口入参出参模型 |
@@ -49,18 +51,20 @@ python/
 FastAPI 请求按下面顺序流转：
 
 ```text
-app/ 接收请求
+app/main.py 接收请求
+  -> app/routers/ 匹配路由
   -> schemas/ 校验参数
   -> services/ 处理业务
   -> models/ 访问数据库（后续使用）
-  -> app/ 返回响应
+  -> app/routers/ 返回响应
 
 core/ 为以上各层提供配置和公共组件
 ```
 
 ## 放置规则
 
-- FastAPI 路由写在 `app/`，当前应用入口是 `app/main.py`。
+- FastAPI 应用入口是 `app/main.py`，只创建应用并 `include_router()`。
+- 具体接口路由写在 `app/routers/`，一个模块一个文件；详细格式见 `routers.md`。
 - 请求体、查询参数、响应结构写在 `schemas/`，例如 `UserCreate`、`UserRead`。
 - 业务处理写在 `services/`，路由函数只负责收参、调服务、回响应。
 - 数据库表结构后续写在 `models/`；未接库前，临时数据可先放在 `services/`。
@@ -78,7 +82,7 @@ core/ 为以上各层提供配置和公共组件
 
 ## 新增文件
 
-- 按业务拆分文件，例如 `schemas/user.py`、`services/user_service.py`。
+- 按业务拆分文件，例如 `app/routers/users.py`、`schemas/user.py`、`services/user_service.py`。
 - 文件名、目录名使用 `snake_case`。
 - 新增目录时，先确认它属于上表中的哪一层，再放代码。
 - 不把密钥、密码写进代码；环境变量放 `.env`。

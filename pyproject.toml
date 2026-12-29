@@ -1,3 +1,4 @@
+# 项目元信息：名称、版本、Python 版本和运行依赖
 [project]
 name = "python-learn"
 version = "0.1.0"
@@ -9,18 +10,33 @@ dependencies = [
     "python-dotenv==1.2.5",
 ]
 
+# 开发依赖：本地检查和格式化使用，不作为运行必需包
 [dependency-groups]
 dev = [
     "ruff",
 ]
 
+# Ruff 公共配置：检查和格式化共用
 [tool.ruff]
+# 单行长度上限。不超过 100 且最后一个参数后没有逗号时，保存可能把多行参数收成一行
 line-length = 100
+# 按 Python 3.14 语法检查和格式化
 target-version = "py314"
 
+# Ruff 检查规则
 [tool.ruff.lint]
+# E 代码风格，F 语法和未使用导入，I 导入排序，B 常见缺陷，UP 可用新语法升级
 select = ["E", "F", "I", "B", "UP"]
 
+# 导入排序：同一模块的 as 别名默认会拆成多行 from，这里合并成一条导入
+[tool.ruff.lint.isort]
+combine-as-imports = true
+
+# Ruff 格式化：保存时 formatOnSave 会按这里重排代码
 [tool.ruff.format]
+# 字符串默认使用双引号
 quote-style = "double"
+# 缩进使用空格，不用 Tab
 indent-style = "space"
+# 默认 false：最后一个参数后有逗号时保持分行；设为 true 会忽略末尾逗号并更容易收成一行
+skip-magic-trailing-comma = false

@@ -1,0 +1,28 @@
+[
+    {
+        "id": 1,
+        "user_name": "王伟",
+        "user_nickname": "小王",
+        "user_email": "wangwei@163.com",
+        "user_age": 22,
+        "user_department_id": 1,
+        "user_department_name": "技术部",
+        "user_mobile": 13810000001,
+        "user_enabled": false,
+        "user_created_at": "2024-01-01 10:07:00",
+        "user_updated_at": "2024-01-03 11:10:00"
+    },
+    {
+        "id": 2,
+        "user_name": "测试1_1",
+        "user_nickname": "测试",
+        "user_email": "ceshi1@example.com",
+        "user_age": 18,
+        "user_department_id": 0,
+        "user_department_name": "研发部",
+        "user_mobile": 19999999999,
+        "user_enabled": true,
+        "user_created_at": "2026-12-29 16:36:49",
+        "user_updated_at": "2026-12-29 16:38:49"
+    }
+]

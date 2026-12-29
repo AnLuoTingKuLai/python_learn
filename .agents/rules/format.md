@@ -17,10 +17,28 @@ alwaysApply: false
 
 - 使用 4 个空格缩进，不用 Tab。
 - 单行建议不超过 100 个字符；超长时优先拆参数、拆条件，不把多条语句写在一行。
+- 函数参数达到 2 个及以上时，每个参数单独占一行，最后一个参数后面保留逗号。保存时 Ruff 会按末尾逗号保持分行，不要收成一行。
+- 只有 1 个参数时可以写在同一行，例如 `async def get_user(user_id: int):`。
 - 文件末尾保留一个空行。
 - 顶层函数、类之间空 2 行。
 - 类内方法之间空 1 行。
 - 函数内部按逻辑分段，段与段之间空 1 行；不要连续多个空行。
+
+```python
+# 2 个及以上参数：分行，并保留末尾逗号
+async def create_user(
+    keyword: str,
+    user_name: str,
+    user_age: int,
+    user_department_id: int,
+):
+    return success(message="创建成功")
+
+
+# 不要写成一行，也不要省略最后一个参数后的逗号
+async def create_user(keyword: str, user_name: str, user_age: int, user_department_id: int):
+    return success(message="创建成功")
+```
 
 ## 符号与空格
 
