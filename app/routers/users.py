@@ -2,7 +2,7 @@ from fastapi import APIRouter, Query
 
 from core.response import fail, success
 from schemas.response import ApiResponse
-from schemas.users import UserCreate, UserUpdate
+from schemas.users import UserCreate, UserListResponse, UserResponse, UserUpdate
 from services.users import (
     create_user as create_user_service,
     delete_user as delete_user_service,
@@ -14,7 +14,7 @@ from services.users import (
 router = APIRouter(prefix="/users", tags=["用户管理"])
 
 
-@router.get("/", summary="查询用户列表", response_model=ApiResponse[dict])
+@router.get("/", summary="查询用户列表", response_model=ApiResponse[UserListResponse])
 async def get_users(
     keyword: str | None = Query(
         default=None,
@@ -38,7 +38,7 @@ async def get_users(
     return success(data=user_list, message="查询成功")
 
 
-@router.get("/{user_id}", summary="查询用户详情", response_model=ApiResponse[dict])
+@router.get("/{user_id}", summary="查询用户详情", response_model=ApiResponse[UserResponse])
 async def get_user(user_id: int):
     """根据路径参数 `user_id` 返回单个用户。当前为演示数据。"""
     user_data = get_user_info_service(user_id)
@@ -64,9 +64,10 @@ async def update_user(
     user: UserUpdate,
 ):
     """根据路径参数 `user_id` 更新用户。id 和创建时间不可改，更新时间由系统写入。"""
+    # 只提交前端显式传入的字段，未传字段不覆盖原值
     updated_user = update_user_service(
         user_id,
-        user.model_dump(),
+        user.model_dump(exclude_unset=True),
     )
     if updated_user is not None:
         return success(message="更新成功")

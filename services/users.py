@@ -104,7 +104,7 @@ def update_user(
     user_id,
     user_data,
 ):
-    """按用户 id 更新资料并写回 JSON；找不到时返回 None。"""
+    """按用户 id 更新资料并写回 JSON；找不到时返回 None。未传入的字段保持原值。"""
     user_list = load_user_list()
     current_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
@@ -112,17 +112,11 @@ def update_user(
         if user["id"] != user_id:
             continue
 
-        # id 和创建时间沿用原记录，更新时间由系统写入
+        # 只覆盖 user_data 里出现的字段；id 和创建时间始终沿用原记录
         updated_user = {
+            **user,
+            **user_data,
             "id": user["id"],
-            "user_name": user_data["user_name"],
-            "user_nickname": user_data["user_nickname"],
-            "user_email": user_data["user_email"],
-            "user_age": user_data["user_age"],
-            "user_department_id": user_data["user_department_id"],
-            "user_department_name": user_data["user_department_name"],
-            "user_mobile": user_data["user_mobile"],
-            "user_enabled": user_data.get("user_enabled", True),
             "user_created_at": user["user_created_at"],
             "user_updated_at": current_time,
         }
