@@ -10,6 +10,6 @@ T = TypeVar("T")
 class ApiResponse(BaseModel, Generic[T]):
     """统一接口返回。列表接口 data 为数组，详情接口 data 为对象。"""
 
-    code: int = Field(description="业务码，0 表示成功")
+    code: int = Field(description="业务码，200 表示成功")
     data: T | None = Field(default=None, description="业务数据，失败时一般为 null")
     message: str = Field(description="提示信息")

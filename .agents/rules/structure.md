@@ -28,6 +28,7 @@ python/
 ├── api/                    # HTTP 客户端，供学习案例请求外部接口
 ├── demo/                   # Python 学习案例
 ├── utils/                  # 通用小工具，如日志、计时
+├── log/                    # 运行日志文件，后续写入
 ├── requirements.txt
 └── pyproject.toml
 ```

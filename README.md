@@ -121,6 +121,7 @@ POST http://127.0.0.1:8000/ai/translate
 | `api/` | HTTP 客户端，给学习案例请求外部接口 |
 | `demo/` | Python 学习案例 |
 | `utils/` | 日志、计时等通用工具 |
+| `log/` | 运行日志文件，后续写入 |
 | `public/` | 文学分析示例文本等静态资源 |
 
 更细的分层约定见 `.agents/rules/structure.md`。
