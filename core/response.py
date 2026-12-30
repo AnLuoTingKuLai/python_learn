@@ -5,7 +5,7 @@ from typing import Any
 from schemas.response import ApiResponse
 
 # 成功时固定使用 0，前端据此判断业务是否成功
-SUCCESS_CODE = 200
+SUCCESS_CODE = 0
 
 
 def success(data: Any = None, message: str = "ok") -> ApiResponse:
